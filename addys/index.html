@@ -59,6 +59,13 @@ section.work:last-of-type{padding-bottom:96px}
 .signs{margin-top:32px;display:grid;grid-template-columns:2fr 1fr;gap:24px}
 .signs .stack{display:grid;gap:24px}
 .signs.flip{margin-top:24px}
+.work h3{margin-top:64px;font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.grid video.loop{margin-top:0;aspect-ratio:9/16;object-fit:cover}
+.attending{margin-top:24px;display:flex;flex-wrap:wrap;gap:24px}
+.attending img{display:block;min-width:0;height:auto;border-radius:10px;box-shadow:0 20px 50px #0007}
+.attending img:nth-child(1){flex:1 1 0;aspect-ratio:1}
+.attending img:nth-child(2){flex:.8 1 0;aspect-ratio:4/5}
+.attending img:nth-child(3){flex:.5625 1 0;aspect-ratio:9/16}
 .signs img.tall{aspect-ratio:4/5}
 @media (min-width:801px){.signs img.tall{aspect-ratio:auto;height:0;min-height:100%}}
 @media (min-width:801px){.signs.flip{grid-template-columns:1fr 2fr}.signs.flip>:first-child{order:2}.signs.flip>:last-child{aspect-ratio:auto;height:0;min-height:100%}}
@@ -96,7 +103,9 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
  .signs,.g3,.g12{grid-template-columns:1fr}
  .g4,.g112{grid-template-columns:1fr 1fr}
  .g112>:last-child{grid-column:1/-1}
- .grid,.signs,.signs .stack{gap:16px}
+ .grid,.signs,.signs .stack,.attending{gap:16px}
+ .attending img:nth-child(1){flex-basis:100%}
+ .work h3{margin-top:48px}
  header img.logo{height:64px}
 }
 </style>
@@ -238,6 +247,21 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
     <figure><img src="../assets/addys/social_speaker_post_alyssa.jpg" alt="Alyssa Rhodes’s LinkedIn post with an I’m speaking card, showing 119 reactions, 20 comments and 2 reposts" loading="lazy"><figcaption>A speaker sharing a kit card on LinkedIn</figcaption></figure>
     <figure><img src="../assets/addys/email_launch.jpg" alt="IGNITE 2026 launch email to members" loading="lazy"><figcaption>Launch email to members</figcaption></figure>
   </div>
+  <h3>The glow moved through the feed.</h3>
+  <p class="note">Animated posts built the countdown, repeated the theme and gave sponsors their moment.</p>
+  <div class="grid g4">
+    <figure><video class="loop" src="../assets/addys/post_neon_loop.mp4" poster="../assets/addys/post_neon_loop.jpg" muted loop playsinline preload="none" aria-label="Animated post: Anticipate. Personalize. Scale. lights up one word at a time"></video><figcaption>Theme loop</figcaption></figure>
+    <figure><video class="loop" src="../assets/addys/post_countdown_14.mp4" poster="../assets/addys/post_countdown_14.jpg" muted loop playsinline preload="none" aria-label="Animated countdown post: 14 days to go"></video><figcaption>Countdown, from 21 days out</figcaption></figure>
+    <figure><video class="loop" src="../assets/addys/post_sponsor_reel.mp4" poster="../assets/addys/post_sponsor_reel.jpg" muted loop playsinline preload="none" aria-label="Animated post rotating through sponsor logos"></video><figcaption>Sponsor reel</figcaption></figure>
+    <figure><video class="loop" src="../assets/addys/post_countdown_today.mp4" poster="../assets/addys/post_countdown_today.jpg" muted loop playsinline preload="none" aria-label="Animated countdown post: Today"></video><figcaption>Event day</figcaption></figure>
+  </div>
+  <h3>Then we handed it to attendees.</h3>
+  <p class="note">Everyone coming got ready-made “I’m attending!” graphics, sized for feeds and Stories, so they could spread the word too.</p>
+  <div class="attending">
+    <img src="../assets/addys/attending_square.jpg" alt="I’m attending! IGNITE 2026 square social graphic" loading="lazy">
+    <img src="../assets/addys/attending_portrait.jpg" alt="I’m attending! IGNITE 2026 portrait social graphic" loading="lazy">
+    <img src="../assets/addys/attending_story.jpg" alt="I’m attending! IGNITE 2026 Story graphic" loading="lazy">
+  </div>
 </section>
 
 <section class="work wrap" id="day">
@@ -272,6 +296,15 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
 (function(){var v=document.getElementById('hero-loop');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return}
 var p=v.play();if(p)p.catch(function(){v.controls=true})})();
+
+// Looping social posts: play only while on screen; with reduced motion, show controls instead.
+(function(){
+var loops=[].slice.call(document.querySelectorAll('video.loop'));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){loops.forEach(function(v){v.controls=true});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+if(e.isIntersecting){var p=v.play();if(p)p.catch(function(){if(v.paused&&v.dataset.on)v.controls=true});v.dataset.on='1'}else{delete v.dataset.on;v.pause()}})},{threshold:.25});
+loops.forEach(function(v){io.observe(v)});
+})();
 
 // Sticky section nav: copies the header buttons, appears once they scroll out of view.
 (function(){
