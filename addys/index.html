@@ -19,6 +19,8 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 .entry-bar strong{font-weight:700}
 .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;margin-top:48px}
 .hero video{margin-top:0}
+.wrap.lead{padding-bottom:72px}
+.lead img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 20px 50px #0007}
 body{background:var(--navy);color:#fff;font-family:'Gotham Rounded',system-ui,sans-serif;font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--cyan)}
 .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
@@ -43,12 +45,18 @@ section.work{padding-top:80px}
 section.work:last-of-type{padding-bottom:96px}
 .work h2{margin-top:10px;font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.1}
 .work .note{margin-top:12px;max-width:820px;font-size:18px;color:#ffffffcc}
-.board{display:block;width:100%;height:auto;margin-top:32px;border-radius:10px;box-shadow:0 20px 50px #0007}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .signs{margin-top:32px;display:grid;grid-template-columns:2fr 1fr;gap:24px}
 .signs .stack{display:grid;gap:24px}
-.lanyards{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.signs img,.lanyards img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;border-radius:10px;box-shadow:0 20px 50px #0007}
+.signs img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;border-radius:10px;box-shadow:0 20px 50px #0007}
+.shot{display:block;width:100%;height:auto;margin-top:32px;border-radius:10px;box-shadow:0 20px 50px #0007}
+.grid{margin-top:24px;display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g12{grid-template-columns:1fr 2fr}.g112{grid-template-columns:1fr 1fr 2fr}
+.grid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 20px 50px #0007}
+.grid .mark{background:var(--deep);border-radius:10px;padding:48px;display:flex;align-items:center;justify-content:center}
+.grid .mark img{height:auto;max-height:200px;width:auto;max-width:100%;object-fit:contain;border-radius:0;box-shadow:none}
+.grid figure{margin:0}.g3{align-items:center}.grid figure img{height:auto}
+.grid figcaption{margin-top:14px;font-size:15px;color:#ffffffcc}
 .site-frame{margin-top:32px;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px #0007;background:#fff}
 .site-bar{background:#E9EAEE;padding:10px 14px;display:flex;align-items:center;gap:8px}
 .site-bar i{width:11px;height:11px;border-radius:50%;background:#C9CBD3;display:inline-block}
@@ -63,7 +71,10 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
  .hero{grid-template-columns:1fr;gap:36px}
  .entry-bar{font-size:13px}
  .summary .cols{grid-template-columns:1fr;gap:20px}
- .pair,.signs,.lanyards{grid-template-columns:1fr}
+ .signs,.g3,.g12{grid-template-columns:1fr}
+ .g4,.g112{grid-template-columns:1fr 1fr}
+ .g112>:last-child{grid-column:1/-1}
+ .grid,.signs,.signs .stack{gap:16px}
  header img.logo{height:64px}
 }
 </style>
@@ -83,17 +94,18 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
     <video id="hero-loop" src="../assets/addys/hero_loop.mp4?v=2" poster="../assets/addys/hero_poster.jpg" muted loop playsinline preload="auto" aria-label="IGNITE logo animation, followed by the Predictive Growth title lighting up like neon"></video>
   </div>
   <nav class="toc" aria-label="Sections">
-    <a href="#summary">Summary</a><a href="#identity">Identity</a><a href="#onsite-signs">Signs &amp; lanyards</a><a href="#website">Website</a><a href="#email">Email</a>
-    <a href="#paid">Paid social</a><a href="#speakers">Speakers as media</a><a href="#motion">Motion</a><a href="#day">The day</a><a href="#results">Results</a>
+    <a href="#summary">Summary</a><a href="#signs">Signs</a><a href="#motion">Motion</a><a href="#website">Website</a><a href="#identity">Identity</a><a href="#speakers">Speakers</a><a href="#social">Social &amp; email</a><a href="#day">The room</a><a href="#results">Results</a>
   </nav>
 </header>
 
+<div class="wrap lead"><img src="../assets/addys/arrow_neon.jpg" alt="IGNITE wayfinding sign with a glowing neon-style arrow, standing beside a lit vintage Coca-Cola clock"></div>
+
 <section class="summary" id="summary">
   <div class="wrap cols">
-    <div><div class="eyebrow">Summary</div><h2 style="margin-top:10px">Grow smarter,<br>not louder.</h2></div>
+    <div><div class="eyebrow">Summary</div><h2 style="margin-top:10px">Not louder.<br>Brighter.</h2></div>
     <div>
       <p><strong>Challenge.</strong> Launch a new theme and a refreshed identity for AMA Cincinnati’s annual conference, with a goal of 100 attendees and a $2,000 paid budget.</p>
-      <p><strong>Insight.</strong> Marketers keep being told to do more. IGNITE argued the opposite: grow smarter, not louder.</p>
+      <p><strong>Insight.</strong> Marketers keep being told to do more. IGNITE told them to “grow smarter, not louder.” So the campaign didn’t shout. It glowed.</p>
       <p><strong>Idea.</strong> Set the AI era inside a century of advertising history, the American Sign Museum, and light the campaign like a sign.</p>
       <p><strong>Execution.</strong> One identity across the website, email, paid social, keynote screens, wayfinding and lanyards. A speaker kit turned 25 speakers into a media channel.</p>
     </div>
@@ -101,16 +113,10 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
 </section>
 
 <main>
-<section class="work wrap" id="identity">
-  <div class="eyebrow">Identity</div>
-  <h2>One spark, three forms, every format.</h2>
-  <img class="board" src="../assets/addys/identity.jpg" alt="IGNITE 2026 identity: emblem, wordmark, full lockup, and applications from signage to badges" loading="lazy">
-</section>
-
-<section class="work wrap" id="onsite-signs">
-  <div class="eyebrow">Signs &amp; lanyards</div>
-  <h2>New signs among the old ones.</h2>
-  <p class="note">Wayfinding with glowing, neon-style arrows, set among the museum’s real neon. Lanyards and badges carried the same mark through every room.</p>
+<section class="work wrap" id="signs">
+  <div class="eyebrow">Signs</div>
+  <h2>We hung our signs among the legends.</h2>
+  <p class="note">Neon-style arrows, standing in the glow of a museum full of the real thing.</p>
   <div class="signs">
     <img src="../assets/addys/sign_theatre.jpg" alt="IGNITE sign pointing to The Theatre, with three attendees wearing lanyards and neon signs behind them" loading="lazy">
     <div class="stack">
@@ -118,17 +124,25 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
       <img src="../assets/addys/sign_happy_hour.jpg" alt="IGNITE Happy Hour sign beside a vintage shoe shop front" loading="lazy">
     </div>
   </div>
-  <div class="lanyards">
-    <img src="../assets/addys/lanyard_neon.jpg" alt="Attendees wearing IGNITE lanyards and badges in front of neon signs" loading="lazy">
-    <img src="../assets/addys/lanyard_panel.jpg" alt="Panelists on stage wearing IGNITE lanyards and badges" loading="lazy">
-    <img src="../assets/addys/lanyard_notes.jpg" alt="An attendee in an IGNITE lanyard taking notes" loading="lazy">
+  <div class="grid g4">
+    <img src="../assets/addys/art_main_stage.jpg" alt="Main Stage sign artwork with neon-style arrow" loading="lazy">
+    <img src="../assets/addys/art_theatre.jpg" alt="The Theatre sign artwork with neon-style arrow" loading="lazy">
+    <img src="../assets/addys/art_registration.jpg" alt="Registration sign artwork with neon-style arrow" loading="lazy">
+    <img src="../assets/addys/art_happy_hour.jpg" alt="Happy Hour sign artwork with neon-style arrow" loading="lazy">
   </div>
+</section>
+
+<section class="work wrap" id="motion">
+  <div class="eyebrow">Motion</div>
+  <h2>Then we switched on the room.</h2>
+  <p class="note">Walk-in loop, sponsor rotation and countdown for the keynote screens, shown here as a short edit. They ran silent in the room.</p>
+  <video src="../assets/addys/motion_reel.mp4?v=2" poster="../assets/addys/motion_poster.jpg?v=2" controls muted playsinline preload="metadata"></video>
 </section>
 
 <section class="work wrap" id="website">
   <div class="eyebrow">Website</div>
-  <h2>igniteama.org, the hub.</h2>
-  <p class="note">Speakers, sponsors, volunteers and attendees all started here. 25,000 visits. Below is the home page as it looked before the event, on October 30, 2026. Scroll inside the frame to see all of it.</p>
+  <h2>The glow started at igniteama.org.</h2>
+  <p class="note">25,000 visits. This is the home page as it looked before the event, on October 30, 2026. Scroll inside the frame to see all of it.</p>
   <div class="site-frame">
     <div class="site-bar"><i></i><i></i><i></i><span>igniteama.org · screenshot of the Oct. 30, 2026 version</span></div>
     <div class="site-scroll"><img src="../assets/addys/website_full.jpg" alt="Full igniteama.org home page before the event, with registration open" loading="lazy"></div>
@@ -136,46 +150,61 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
   <a class="btn" href="https://igniteama.org" target="_blank" rel="noopener">Visit the live site (now post-event)</a>
 </section>
 
-<section class="work wrap" id="email">
-  <div class="eyebrow">Owned email</div>
-  <h2>Members got their own message.</h2>
-  <p class="note">Sends split by segment, with a member-only discount code. 23,263 delivered, 33% average open rate; member sends opened at 42–44%.</p>
-  <img class="board" src="../assets/addys/launch_email.jpg" alt="Three IGNITE 2026 emails: member launch, non-member five days left, member last day" loading="lazy">
-</section>
-
-<section class="work wrap" id="paid">
-  <div class="eyebrow">Paid social</div>
-  <h2>The signs are pointing to IGNITE 2026.</h2>
-  <p class="note">A $2,000 paid budget across Instagram and Facebook, shown as the posts ran.</p>
-  <div class="pair">
-    <img class="board" src="../assets/addys/paid_speaker_ad.jpg" alt="Paid Instagram carousel of speaker cards" loading="lazy">
-    <img class="board" src="../assets/addys/paid_launch_boost.jpg" alt="Paid Facebook launch post" loading="lazy">
+<section class="work wrap" id="identity">
+  <div class="eyebrow">Identity</div>
+  <h2>A spark, a flame, and a name to wear.</h2>
+  <p class="note">An emblem, a wordmark lit by a flame, and one mark carried onto every badge and lanyard.</p>
+  <div class="grid g12">
+    <div class="mark"><img src="../assets/IGNITE_Emblem.svg" alt="IGNITE spark emblem"></div>
+    <div class="mark"><img src="../assets/IGNITE_Logo.svg" alt="IGNITE 2026 full logo"></div>
+  </div>
+  <div class="grid g112">
+    <img src="../assets/addys/badge_attendee.jpg" alt="Attendee badge design" loading="lazy">
+    <img src="../assets/addys/badge_volunteer.jpg" alt="Volunteer badge design" loading="lazy">
+    <img src="../assets/addys/lanyard_panel.jpg" alt="Panelists on stage wearing IGNITE lanyards and badges" loading="lazy">
+  </div>
+  <div class="grid g2">
+    <img src="../assets/addys/lanyard_neon.jpg" alt="Attendees wearing IGNITE lanyards in front of neon signs" loading="lazy">
+    <img src="../assets/addys/lanyard_notes.jpg" alt="An attendee in an IGNITE lanyard taking notes" loading="lazy">
   </div>
 </section>
 
 <section class="work wrap" id="speakers">
   <div class="eyebrow">Speakers as media</div>
   <h2>25 speakers. One kit. They posted it themselves.</h2>
-  <p class="note">Announcement cards and a speaker kit with ready-made posts turned the program into a distribution channel: 42 posts by speakers, sponsors and attendees.</p>
-  <img class="board" src="../assets/addys/speaker_system.jpg" alt="Ten speaker announcement cards" loading="lazy">
-  <img class="board" src="../assets/addys/speaker_amplification.jpg" alt="Speakers posting their kit cards on LinkedIn and Facebook" loading="lazy">
+  <p class="note">Announcement cards and ready-made posts turned the lineup into the media plan: 42 posts by speakers, sponsors and attendees.</p>
+  <div class="grid g4">
+    <img src="../assets/addys/card_pete_blackshaw.jpg" alt="Pete Blackshaw speaker card" loading="lazy">
+    <img src="../assets/addys/card_tiffany_sieve.jpg" alt="Tiffany Sieve speaker card" loading="lazy">
+    <img src="../assets/addys/card_melissa_martin.jpg" alt="Melissa Martin speaker card" loading="lazy">
+    <img src="../assets/addys/card_brad_prenger.jpg" alt="Brad Prenger speaker card" loading="lazy">
+    <img src="../assets/addys/card_brian_mchale.jpg" alt="Brian McHale speaker card" loading="lazy">
+    <img src="../assets/addys/card_ashley_neel.jpg" alt="Ashley Neel speaker card" loading="lazy">
+    <img src="../assets/addys/card_mimi_rasor.jpg" alt="Mimi Rasor speaker card" loading="lazy">
+    <img src="../assets/addys/card_alex_schutte.jpg" alt="Alex Schutte speaker card" loading="lazy">
+  </div>
 </section>
 
-<section class="work wrap" id="motion">
-  <div class="eyebrow">Motion</div>
-  <h2>The room, lit up.</h2>
-  <p class="note">Walk-in loop, sponsor rotation and countdown for the keynote screens, 1920 × 1080, shown here as a short edit. They ran silent in the room.</p>
-  <video src="../assets/addys/motion_reel.mp4?v=2" poster="../assets/addys/motion_poster.jpg?v=2" controls muted playsinline preload="metadata"></video>
-  <img class="board" src="../assets/addys/style_frames.jpg?v=2" alt="Style frames: welcome, Predictive Growth, countdown and sponsor rotation" loading="lazy">
+<section class="work wrap" id="social">
+  <div class="eyebrow">Social and email</div>
+  <h2>The signs are pointing to IGNITE 2026.</h2>
+  <p class="note">A $2,000 paid budget on Instagram and Facebook, plus email with a separate message for members.</p>
+  <div class="grid g3">
+    <figure><img src="../assets/addys/social_launch.jpg" alt="IGNITE 2026 launch creative" loading="lazy"><figcaption>Launch creative, paid on Facebook</figcaption></figure>
+    <figure><img src="../assets/addys/social_speaker_post.jpg" alt="Paul Frodge’s Facebook post with an I’m speaking card" loading="lazy"><figcaption>A speaker sharing a kit card</figcaption></figure>
+    <figure><img src="../assets/addys/email_launch.jpg" alt="IGNITE 2026 launch email to members" loading="lazy"><figcaption>Launch email to members</figcaption></figure>
+  </div>
 </section>
 
 <section class="work wrap" id="day">
-  <div class="eyebrow">The day</div>
-  <h2>A venue chosen to be posted.</h2>
-  <p class="note">Check-in, track wayfinding, breakouts and the keynote room at the American Sign Museum.</p>
-  <img class="board" src="../assets/addys/check_in.jpg" alt="Check-in at the American Sign Museum" loading="lazy">
-  <img class="board" src="../assets/addys/breakouts.jpg" alt="Breakout sessions and track wayfinding" loading="lazy">
-  <img class="board" src="../assets/addys/keynote_gallery.jpg" alt="A full keynote room in the Gallery" loading="lazy">
+  <div class="eyebrow">The room</div>
+  <h2>A full house under the glow.</h2>
+  <p class="note">The American Sign Museum, Cincinnati. November 10, 2026.</p>
+  <img class="shot" src="../assets/addys/room_breakout.jpg" alt="Breakout audience seated beneath neon signs at the American Sign Museum" loading="lazy">
+  <div class="grid g2">
+    <img src="../assets/addys/room_keynote.jpg" alt="A full keynote room" loading="lazy">
+    <img src="../assets/addys/room_crowd.jpg" alt="Attendees listening in front of a neon Chevrolet sign" loading="lazy">
+  </div>
 </section>
 
 <section class="work wrap" id="results">
