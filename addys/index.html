@@ -13,10 +13,22 @@
 @font-face{font-family:'Gotham Rounded';src:url('../assets/GothamRounded-Bold.otf') format('opentype');font-weight:700;font-display:swap}
 :root{--navy:#222D62;--deep:#1A2350;--orange:#F2732C;--cyan:#16BBE5}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--stick,64px)}
 .entry-bar{position:sticky;top:0;z-index:10;background:var(--orange);color:#10173A;font-size:15px;line-height:1.35}
 .entry-bar .wrap{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding-top:11px;padding-bottom:11px}
 .entry-bar strong{font-weight:700}
+.sticky-nav{position:absolute;left:0;right:0;top:var(--nav-top,100%);background:var(--deep);border-bottom:1px solid #ffffff26;box-shadow:0 10px 30px #0006;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+.sticky-nav.on{opacity:1;visibility:visible;transform:none}
+.entry-bar .sticky-nav .wrap{display:flex;flex-wrap:nowrap;align-items:center;gap:24px;padding-top:10px;padding-bottom:10px}
+.sticky-nav .home{flex:none;display:block}
+.sticky-nav .home img{display:block;height:36px;width:auto}
+.sticky-nav .links{position:relative;display:flex;gap:4px;min-width:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.sticky-nav .links::-webkit-scrollbar{display:none}
+.sticky-nav .links a{flex:none;white-space:nowrap;font-size:14px;font-weight:500;color:#fff;text-decoration:none;border-radius:999px;padding:8px 13px}
+.sticky-nav .links a:hover{color:var(--orange)}
+.sticky-nav .links a[aria-current]{background:var(--orange);color:#10173A}
+.sticky-nav a:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky-nav{transition:none}}
 .hero{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;margin-top:48px}
 .hero video{margin-top:0}
 .lead img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover;object-position:50% 35%}
@@ -73,6 +85,9 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
  .stats{grid-template-columns:1fr 1fr}
  .hero{grid-template-columns:1fr;gap:36px}
  .entry-bar{font-size:13px}
+ .entry-bar .sticky-nav .wrap{gap:14px;padding:8px 0 8px 16px}
+ .sticky-nav .home img{height:28px}
+ .entry-bar.stuck>.wrap>span{visibility:hidden}
  .summary .cols{grid-template-columns:1fr;gap:20px}
  .signs,.g3,.g12{grid-template-columns:1fr}
  .g4,.g112{grid-template-columns:1fr 1fr}
@@ -82,9 +97,10 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
 }
 </style>
 </head>
-<body>
+<body id="top">
 
-<div class="entry-bar" role="note"><div class="wrap"><strong>ADDY Awards submission · Category 103: Ad Chapter or Marketing Chapter</strong><span>This page is a campaign case study for judges, not the event website.</span></div></div>
+<div class="entry-bar" role="note"><div class="wrap"><strong>ADDY Awards submission · Category 103: Ad Chapter or Marketing Chapter</strong><span>This page is a campaign case study for judges, not the event website.</span></div>
+<nav class="sticky-nav" id="sticky-nav" aria-label="Sections, sticky"><div class="wrap"><a class="home" href="#top" aria-label="Back to top"><img src="../assets/IGNITE_Logo.svg" alt="IGNITE 2026"></a><div class="links"></div></div></nav></div>
 
 <header class="wrap">
   <img class="logo" src="../assets/IGNITE_Logo.svg" alt="AMA Cincinnati IGNITE 2026">
@@ -250,6 +266,33 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
 (function(){var v=document.getElementById('hero-loop');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return}
 var p=v.play();if(p)p.catch(function(){v.controls=true})})();
+
+// Sticky section nav: copies the header buttons, appears once they scroll out of view.
+(function(){
+var bar=document.querySelector('.entry-bar'),label=bar.querySelector('strong'),nav=document.getElementById('sticky-nav'),
+toc=document.querySelector('.toc'),row=nav.querySelector('.links'),root=document.documentElement,phone=matchMedia('(max-width:800px)'),current;
+row.innerHTML=toc.innerHTML;
+var links=[].slice.call(row.children),sections=links.map(function(a){return document.querySelector(a.getAttribute('href'))}),stick=64;
+function size(){
+  // On phones the nav covers the second line of the orange bar, keeping the category label visible.
+  var top=phone.matches?label.offsetTop+label.offsetHeight+8:bar.offsetHeight;
+  stick=top+nav.offsetHeight;
+  root.style.setProperty('--nav-top',top+'px');root.style.setProperty('--stick',stick+'px');
+  update();
+}
+function update(){
+  var on=toc.getBoundingClientRect().bottom<bar.offsetHeight;
+  nav.classList.toggle('on',on);bar.classList.toggle('stuck',on);
+  var i=-1;sections.forEach(function(s,n){if(s.getBoundingClientRect().top<=stick+80)i=n});
+  if(innerHeight+scrollY>=root.scrollHeight-2)i=links.length-1;
+  if(i===current)return;current=i;
+  links.forEach(function(a,n){if(n===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  if(i>=0)row.scrollLeft=links[i].offsetLeft-(row.clientWidth-links[i].offsetWidth)/2;
+}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',size);addEventListener('load',size);
+if(document.fonts)document.fonts.ready.then(size);
+size();
+})();
 </script>
 
 </body>
