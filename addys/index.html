@@ -59,6 +59,8 @@ section.work:last-of-type{padding-bottom:96px}
 .signs{margin-top:32px;display:grid;grid-template-columns:2fr 1fr;gap:24px}
 .signs .stack{display:grid;gap:24px}
 .signs.flip{margin-top:24px}
+.signs img.tall{aspect-ratio:4/5}
+@media (min-width:801px){.signs img.tall{aspect-ratio:auto;height:0;min-height:100%}}
 @media (min-width:801px){.signs.flip{grid-template-columns:1fr 2fr}.signs.flip>:first-child{order:2}.signs.flip>:last-child{aspect-ratio:auto;height:0;min-height:100%}}
 .signs>video{margin-top:0;height:100%;object-fit:cover}
 .episode{position:relative}
@@ -140,10 +142,7 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
   <p class="note">Neon-style arrows, standing in the glow of a museum full of the real thing. Plus a step-and-repeat backdrop, so attendees could take the brand home in their photos.</p>
   <div class="signs">
     <img src="../assets/addys/sign_theatre.jpg" alt="IGNITE sign pointing to The Theatre, with three attendees wearing lanyards and neon signs behind them" loading="lazy">
-    <div class="stack">
-      <img src="../assets/addys/sign_marquee.jpg" alt="Attendees talking under the museum’s theater marquee, which reads AMA Cincinnati, with an IGNITE sign behind them" loading="lazy">
-      <img src="../assets/addys/sign_happy_hour.jpg" alt="IGNITE Happy Hour sign beside a vintage shoe shop front" loading="lazy">
-    </div>
+    <img class="tall" src="../assets/addys/sign_happy_hour_tall.jpg" alt="Attendees around an IGNITE Happy Hour sign board, beneath the vintage gold Shoes sign of a shop front" loading="lazy">
   </div>
   <div class="signs flip">
     <img src="../assets/addys/backdrop_photo.jpg" alt="Two attendees in IGNITE lanyards posing for a photo in front of the IGNITE step-and-repeat backdrop" loading="lazy">
