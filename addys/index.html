@@ -62,10 +62,12 @@ section.work:last-of-type{padding-bottom:96px}
 .work h3{margin-top:64px;font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .grid video.loop{margin-top:0;aspect-ratio:9/16;object-fit:cover}
 .attending{margin-top:24px;display:flex;flex-wrap:wrap;gap:24px}
-.attending img{display:block;min-width:0;height:auto;border-radius:10px;box-shadow:0 20px 50px #0007}
-.attending img:nth-child(1){flex:1 1 0;aspect-ratio:1}
-.attending img:nth-child(2){flex:.8 1 0;aspect-ratio:4/5}
-.attending img:nth-child(3){flex:.5625 1 0;aspect-ratio:9/16}
+.attending figure{margin:0;min-width:0}
+.attending img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 20px 50px #0007}
+.attending figcaption{margin-top:14px;font-size:15px;color:#ffffffcc}
+.attending figure:nth-child(1){flex:1 1 0}
+.attending figure:nth-child(2){flex:.5625 1 0}
+.attending figure:nth-child(3){flex:0.5774 1 0}
 .signs img.tall{aspect-ratio:4/5}
 @media (min-width:801px){.signs img.tall{aspect-ratio:auto;height:0;min-height:100%}}
 @media (min-width:801px){.signs.flip{grid-template-columns:1fr 2fr}.signs.flip>:first-child{order:2}.signs.flip>:last-child{aspect-ratio:auto;height:0;min-height:100%}}
@@ -104,7 +106,7 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
  .g4,.g112{grid-template-columns:1fr 1fr}
  .g112>:last-child{grid-column:1/-1}
  .grid,.signs,.signs .stack,.attending{gap:16px}
- .attending img:nth-child(1){flex-basis:100%}
+ .attending figure:nth-child(3){flex-basis:100%}
  .work h3{margin-top:48px}
  header img.logo{height:64px}
 }
@@ -258,9 +260,9 @@ footer.wrap{border-top:1px solid #ffffff26;padding-top:32px;padding-bottom:48px;
   <h3>Then we handed it to attendees.</h3>
   <p class="note">Every confirmation email linked to ready-made “I’m attending!” graphics, sized for feeds and Stories, so signing up came with a way to spread the word.</p>
   <div class="attending">
-    <img src="../assets/addys/attending_square.jpg" alt="I’m attending! IGNITE 2026 square social graphic" loading="lazy">
-    <img src="../assets/addys/attending_portrait.jpg" alt="I’m attending! IGNITE 2026 portrait social graphic" loading="lazy">
-    <img src="../assets/addys/attending_story.jpg" alt="I’m attending! IGNITE 2026 Story graphic" loading="lazy">
+    <figure><img src="../assets/addys/attending_square.jpg" alt="I’m attending! IGNITE 2026 square social graphic" loading="lazy"><figcaption>Square, for feeds</figcaption></figure>
+    <figure><img src="../assets/addys/attending_story.jpg" alt="I’m attending! IGNITE 2026 Story graphic" loading="lazy"><figcaption>Vertical, for Stories</figcaption></figure>
+    <figure><img src="../assets/addys/social_attendee_post.jpg" alt="Christine Sech’s LinkedIn post sharing the I’m attending! graphic, with 10 reactions, 1 comment and 2 reposts" loading="lazy"><figcaption>Shared on LinkedIn</figcaption></figure>
   </div>
 </section>
 
